@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KisanSeva | Indian Agri-Eshop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1b4332;
+            --secondary: #40916c;
+            --accent: #d8f3dc;
+            --pesticide-red: #bc4749;
+            --fertilizer-green: #2d6a4f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f8faf8; }
+
+        /* Navigation */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 8%; background: var(--primary); color: white;
+            position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 26px; font-weight: 800; letter-spacing: 1px; }
+        .logo span { color: #95d5b2; }
+        .cart-icon { font-size: 22px; cursor: pointer; position: relative; }
+        #cart-count {
+            background: #ff4d4d; font-size: 12px; padding: 2px 7px;
+            border-radius: 50%; position: absolute; top: -12px; right: -12px;
+        }
+
+        /* Hero */
+        .hero {
+            height: 350px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; color: white; text-align: center; padding: 0 20px;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+
+        /* Products Grid */
+        .container { padding: 50px 8%; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 2px solid var(--accent); padding-bottom: 10px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 30px; }
+
+        /* Card Design */
+        .product-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s;
+            display: flex; flex-direction: column; position: relative;
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        
+        .badge {
+            position: absolute; top: 15px; left: 15px; padding: 5px 12px;
+            font-size: 12px; font-weight: bold; border-radius: 20px; color: white; z-index: 10;
+        }
+        .fertilizer { background: var(--fertilizer-green); }
+        .pesticide { background: var(--pesticide-red); }
+
+        .img-container { width: 100%; height: 200px; overflow: hidden; }
+        .product-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .product-card:hover img { scale: 1.1; }
+
+        .details { padding: 20px; text-align: center; flex-grow: 1; }
+        .details h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--primary); }
+        .price { font-size: 1.4rem; font-weight: 700; color: #2d6a4f; margin-bottom: 15px; }
+        
+        .btn-add {
+            background: var(--secondary); color: white; border: none;
+            padding: 12px; border-radius: 8px; cursor: pointer;
+            width: 100%; font-weight: bold; font-size: 1rem; transition: 0.3s;
+        }
+        .btn-add:hover { background: var(--primary); }
+
+        footer { background: var(--primary); color: white; text-align: center; padding: 40px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Kisan<span>Seva</span></div>
+        <div class="cart-icon">
+            <i class="fas fa-shopping-basket"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Apni Kheti, Apni Dukaan</h1>
+        <p>Direct supply of genuine fertilizers and pesticides at the best Indian prices.</p>
+    </header>
+
+    <div class="container">
+        <div class="section-header">
+            <h2>Best Sellers (25 Items)</h2>
+            <p>Prices in Indian Rupees (₹)</p>
+        </div>
+        <div class="product-grid" id="main-grid"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 KisanSeva Agriculture Pvt. Ltd.</p>
+        <p style="font-size: 12px; margin-top: 10px; opacity: 0.7;">Serving 20,000+ Farmers across India</p>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "IFFCO Urea (45kg Bag)", cat: "fertilizer", price: 266, img: "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&w=400&q=80" },
+            { id: 2, name: "DAP Fertilizer (50kg)", cat: "fertilizer", price: 1350, img: "https://images.unsplash.com/photo-1599839619722-39751411883b?auto=format&fit=crop&w=400&q=80" },
+            { id: 3, name: "Coragen Insecticide", cat: "pesticide", price: 1250, img: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=400&q=80" },
+            { id: 4, name: "NPK 19:19:19 (1kg)", cat: "fertilizer", price: 150, img: "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?auto=format&fit=crop&w=400&q=80" },
+            { id: 5, name: "Bayer Confidor", cat: "pesticide", price: 450, img: "https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?auto=format&fit=crop&w=400&q=80" },
+            { id: 6, name: "Potash (MOP)", cat: "fertilizer", price: 1700, img: "https://images.unsplash.com/photo-1591130901021-363675a80509?auto=format&fit=crop&w=400&q=80" },
+            { id: 7, name: "Neem Oil Bio-Spray", cat: "pesticide", price: 320, img: "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&w=400&q=80" },
+            { id: 8, name: "Sagarika Seaweed", cat: "fertilizer", price: 550, img: "https://images.unsplash.com/photo-1595113316349-9fa4eb24f884?auto=format&fit=crop&w=400&q=80" },
+            { id: 9, name: "Syngenta Karate", cat: "pesticide", price: 240, img: "https://images.unsplash.com/photo-1581578731523-95629c782079?auto=format&fit=crop&w=400&q=80" },
+            { id: 10, name: "Zinc Sulphate 21%", cat: "fertilizer", price: 85, img: "https://images.unsplash.com/photo-1632766320078-360352f754b2?auto=format&fit=crop&w=400&q=80" }
+        ];
+
+        // Fill up to 25 items for demo
+        for(let i=11; i<=25; i++) {
+            const isPest = i % 2 === 0;
+            products.push({
+                id: i,
+                name: isPest ? `Pesticide Grade ${i}` : `Fertilizer Mix ${i}`,
+                cat: isPest ? "pesticide" : "fertilizer",
+                price: Math.floor(Math.random() * 800) + 100,
+                img: isPest ? "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=400&q=80" : "https://images.unsplash.com/photo-1611843467160-25afb8df1074?auto=format&fit=crop&w=400&q=80"
+            });
+        }
+
+        const grid = document.getElementById('main-grid');
+        let count = 0;
+
+        function render() {
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <span class="badge ${p.cat}">${p.cat.toUpperCase()}</span>
+                    <div class="img-container">
+                        <img src="${p.img}" alt="${p.name}">
+                    </div>
+                    <div class="details">
+                        <h3>${p.name}</h3>
+                        <div class="price">₹${p.price.toLocaleString('en-IN')}</div>
+                        <button class="btn-add" onclick="add()">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function add() {
+            count++;
+            document.getElementById('cart-count').innerText = count;
+        }
+
+        render();
+    </script>
+</body>
+</html>
